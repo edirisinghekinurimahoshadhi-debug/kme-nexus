@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>KME NEXUS | Dream. Discover. Grow.</title>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --black: #080808;
+      --panel: #141414;
+      --muted: #aaa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 7%;
+      border-bottom: 1px solid #493a16;
+      position: sticky;
+      top: 0;
+      background: #080808ee;
+      z-index: 10;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: white; }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { font-size: 13px; transition: .3s; }
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: 560px;
+      padding: 110px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 50%, #6c4b132e, transparent 55%),
+        linear-gradient(120deg, #080808, #171109);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 8vw, 90px);
+      margin: 18px 0;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero p {
+      color: #ccc;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .actions { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      color: var(--gold);
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn.primary { background: var(--gold); color: black; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 0 20px #d4af3740; }
+
+    section { padding: 75px 7%; }
+
+    .section-heading {
+      color: var(--gold);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-desc { color: var(--muted); margin-bottom: 30px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #191919, #0e0e0e);
+      border: 1px solid #403319;
+      padding: 28px;
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); }
+
+    .card .symbol { font-size: 32px; margin-bottom: 18px; }
+    .card h3 { color: var(--gold); margin-bottom: 12px; }
+    .card p { color: #aaa; line-height: 1.7; font-size: 14px; }
+
+    .card a { display: inline-block; margin-top: 20px; color: var(--gold); }
+
+    .notice {
+      border-left: 3px solid var(--gold);
+      padding: 15px;
+      background: #17130a;
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 25px;
+    }
+
+    footer {
+      padding: 30px 7%;
+      border-top: 1px solid #493a16;
+      color: #999;
+      text-align: center;
+      line-height: 2;
+    }
+
+    @media(max-width:700px) {
+      header { flex-direction: column; gap: 18px; }
+      nav { justify-content: center; gap: 15px; }
+      .hero { min-height: 480px; padding: 75px 7%; }
+    }
+
+/* NEXUS WELCOME EXPERIENCE */
+#welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    radial-gradient(circle at center, #30230d 0%, #080808 65%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  overflow: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  animation: welcomeAppear 1.5s ease;
+}
+
+.welcome-logo {
+  font-size: clamp(35px, 7vw, 65px);
+  color: #D4AF37;
+  letter-spacing: 8px;
+  text-shadow: 0 0 30px #D4AF3780;
+}
+
+.welcome-title {
+  color: white;
+  font-size: clamp(22px, 4vw, 38px);
+  margin: 30px 0 15px;
+  letter-spacing: 3px;
+}
+
+.greeting {
+  color: #D4AF37;
+  font-size: 25px;
+  min-height: 40px;
+  animation: greetingGlow 2s infinite alternate;
+}
+
+.welcome-tagline {
+  color: #aaa;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin: 25px 0 35px;
+}
+
+.enter-nexus {
+  padding: 15px 35px;
+  background: #D4AF37;
+  color: #080808;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enter-nexus:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #D4AF3780;
+}
+
+@keyframes welcomeAppear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes greetingGlow {
+  from { opacity: .55; }
+  to { opacity: 1; text-shadow: 0 0 20px #D4AF37; }
+}
+
+.gold-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #D4AF37;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #D4AF37;
+  animation: particleFloat 6s infinite ease-in-out alternate;
+}
+
+@keyframes particleFloat {
+  from { transform: translateY(30px); opacity: .2; }
+  to { transform: translateY(-80px); opacity: 1; }
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">KME <span>NEXUS</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#store">Store</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#ai">AI Tools</a>
+    <a href="#blog">Blog</a>
+    <a href="#referral">Referral</a>
+    <a href="#business">BizPilot</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="eyebrow">WELCOME TO YOUR DIGITAL WORLD</div>
+    <h1>KME <span>NEXUS</span></h1>
+    <p>DREAM • DISCOVER • GROW</p>
+    <p>Your all-in-one digital platform for shopping, creativity,
+       innovation, business and community rewards.</p>
+    <div class="actions">
+      <a class="btn primary" href="#store">Explore Store →</a>
+      <a class="btn" href="#referral">Join Referral →</a>
+    </div>
+  </section>
+
+  <section id="store">
+    <h2 class="section-heading">KME SELECT</h2>
+    <p class="section-desc">Discover products. Make smarter choices.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Tech & Gadgets</h3>
+        <p>Explore useful technology and accessories.</p>
+      </article>
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Study Essentials</h3>
+        <p>Discover tools for learning and productivity.</p>
+      </article>
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Beauty & Lifestyle</h3>
+        <p>Explore everyday lifestyle products.</p>
+      </article>
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Home & Decor</h3>
+        <p>Find ideas for your personal space.</p>
+      </article>
+    </div>
+    <p class="notice">Product listings and affiliate links will be added
+      after verification and official approval.</p>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="section-heading">Creative Portfolio</h2>
+    <p class="section-desc">Ideas transformed into digital creations.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Graphic Design</h3>
+        <p>Explore creative design projects.</p>
+      </article>
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Web Development</h3>
+        <p>Discover websites and digital experiences.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2 class="section-heading">AI Tools</h2>
+    <p class="section-desc">Work smarter. Explore new possibilities.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>AI Assistant</h3>
+        <p>A space for helpful AI-powered tools.</p>
+      </article>
+      <article class="card">
+        <div class="symbol"></div>
+        <h3>Idea Studio</h3>
+        <p>Explore ideas for your next project.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2 class="section-heading">NEXUS Journal</h2>
+    <p class="section-desc">Technology, creativity and learning updates.</p>
+    <div class="card">
+      <h3>Coming Soon</h3>
+      <p>Our first articles and learning resources are on the way.</p>
+    </div>
+  </section>
+
+  <section id="referral">
+    <h2 class="section-heading">Referral Suite</h2>
+    <p class="section-desc">Invite. Connect. Grow together.</p>
+    <div class="card">
+      <div class="symbol"></div>
+      <h3>Your referral journey starts here.</h3>
+      <p>Referral links, eligibility and reward tracking will be
+         introduced after the system is properly configured.</p>
+    </div>
+  </section>
+
+  <section id="business">
+    <h2 class="section-heading">KME Business Studio</h2>
+    <p class="section-desc">Build Your Business. Manage Your Growth.</p>
+    <div class="card">
+      <div class="symbol"></div>
+      <h3>Powered by KME BizPilot</h3>
+      <p>Business ideas, product management and growth tools.</p>
+      <a href="https://edirisinghekinurimahoshadhi-debug.github.io/kme-bizpilot/"
+         target="_blank" rel="noopener">Explore BizPilot →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo"> KME NEXUS</div>
+  DREAM • DISCOVER • GROW
+  <p>© 2026 KME NEXUS. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
