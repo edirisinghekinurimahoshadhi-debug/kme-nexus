@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="KME Game World - a premium browser game collection.">
+  <title>KME Game World | Play. Learn. Level Up.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="KME Game World home">
+      <span class="brand-mark">K</span>
+      <span class="brand-copy">KME <strong>GAME WORLD</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#profile">Profile</a>
+      <a class="nexus-link" href="https://edirisinghekinurimahoshadhi-debug.github.io/kme-nexus/">NEXUS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orbit" aria-hidden="true"><span>GW</span></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> KME DIGITAL ECOSYSTEM</p>
+        <h1>PLAY. LEARN.<br><em>LEVEL UP.</em></h1>
+        <p class="hero-description">Enter a focused world of skill-building mini-games. Challenge yourself, earn demo points and unlock achievements.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#games">Explore games <span aria-hidden="true">→</span></a>
+          <a class="button ghost" href="#profile">My player space</a>
+        </div>
+        <div class="hero-stats" aria-label="Player overview">
+          <div><strong id="heroPoints">0</strong><span>Demo points</span></div>
+          <div><strong id="heroPlayed">0</strong><span>Games played</span></div>
+          <div><strong id="heroAchievements">0</strong><span>Achievements</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> PLAY & DISCOVER</p><h2>Games Library</h2></div>
+        <p>Seven challenges across logic, memory, words, space and patterns.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card" data-accent="gold">
+          <div class="game-card-top"><span class="game-number">01</span><span class="game-tag">Logic</span></div>
+          <div class="game-art number-art" aria-hidden="true"><span>7</span><i>+</i><span>2</span></div>
+          <h3>Number Quest</h3>
+          <p>Decode hidden numbers across a series of quick rounds.</p>
+          <button class="button card-button" data-game="number">Play Number Quest <span>→</span></button>
+        </article>
+        <article class="game-card" data-accent="bronze">
+          <div class="game-card-top"><span class="game-number">02</span><span class="game-tag">Memory</span></div>
+          <div class="game-art memory-art" aria-hidden="true"><b>◆</b><b>◆</b><b>★</b><b>★</b></div>
+          <h3>Memory Match</h3>
+          <p>Find every pair and complete the board with fewer moves.</p>
+          <button class="button card-button" data-game="memory">Play Memory Match <span>→</span></button>
+        </article>
+        <article class="game-card" data-accent="light">
+          <div class="game-card-top"><span class="game-number">03</span><span class="game-tag">Words</span></div>
+          <div class="game-art word-art" aria-hidden="true"><b>W</b><span>SPRINT</span></div>
+          <h3>Word Sprint</h3>
+          <p>Race against a timer and choose the right word under pressure.</p>
+          <button class="button card-button" data-game="word">Play Word Sprint <span>→</span></button>
+        </article>
+        <article class="game-card visual-card" data-accent="violet">
+          <div class="game-card-top"><span class="game-number">04</span><span class="game-tag">Visual</span></div>
+          <div class="game-art visual-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Visual Memory Challenge</h3>
+          <p>Study a glowing sequence, then recreate the pattern.</p>
+          <button class="button card-button" data-game="visual">Play Visual Memory <span>→</span></button>
+        </article>
+        <article class="game-card logic-card" data-accent="cyan">
+          <div class="game-card-top"><span class="game-number">05</span><span class="game-tag">Puzzle</span></div>
+          <div class="game-art logic-art" aria-hidden="true"><b>2</b><span>→</span><b>6</b><span>→</span><b>?</b></div>
+          <h3>Logic Puzzle Quest</h3>
+          <p>Spot the rule and find the missing number.</p>
+          <button class="button card-button" data-game="logic">Play Logic Quest <span>→</span></button>
+        </article>
+        <article class="game-card space-card" data-accent="blue">
+          <div class="game-card-top"><span class="game-number">06</span><span class="game-tag">Arcade</span></div>
+          <div class="game-art space-art" aria-hidden="true"><i class="planet"></i><i class="ship"></i><b>•</b></div>
+          <h3>Space Explorer Arcade</h3>
+          <p>Steer through a meteor field and collect star energy.</p>
+          <button class="button card-button" data-game="space">Launch Explorer <span>→</span></button>
+        </article>
+        <article class="game-card pattern-card" data-accent="rose">
+          <div class="game-card-top"><span class="game-number">07</span><span class="game-tag">Pattern</span></div>
+          <div class="game-art pattern-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Pattern Master</h3>
+          <p>Complete shifting visual sequences before time runs out.</p>
+          <button class="button card-button" data-game="pattern">Master Patterns <span>→</span></button>
+        </article>
+      </div>
+
+      <div class="game-settings" aria-label="Game settings">
+        <label for="difficulty">Difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
+          <span aria-hidden="true">♪</span> Sound on
+        </button>
+      </div>
+
+      <div class="game-console" id="gamePanel" aria-live="polite">
+        <div class="console-empty">
+          <span class="console-mark">GW</span>
+          <div><p class="eyebrow">GAME CONSOLE</p><h3>Select a game to begin</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section challenges-section" id="challenges">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> KEEP GROWING</p><h2>Challenges</h2></div>
+        <p>Complete the collection and unlock your achievement set.</p>
+      </div>
+      <div class="challenge-grid">
+        <article class="challenge-card" id="challenge-first">
+          <div class="challenge-icon">01</div>
+          <div><span class="challenge-status">Locked</span><h3>First Victory</h3><p>Complete your first mini-game.</p></div>
+          <div class="progress-track"><span></span></div>
+        </article>
+        <article class="challenge-card" id="challenge-explorer">
+          <div class="challenge-icon">07</div>
+          <div><span class="challenge-status">Locked</span><h3>Curious Explorer</h3><p>Play all seven mini-games.</p></div>
+          <div class="progress-track"><span></span></div>
+        </article>
+        <article class="challenge-card" id="challenge-collector">
+          <div class="challenge-icon">100</div>
+          <div><span class="challenge-status">Locked</span><h3>Point Collector</h3><p>Earn 100 demo points.</p></div>
+          <div class="progress-track"><span></span></div>
+        </article>
+      </div>
+
+      <div class="achievement-row" id="achievementRow" aria-label="Achievement collection"></div>
+    </section>
+
+    <section class="section profile-section" id="profile">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> YOUR SPACE</p><h2>Player Profile</h2></div>
+        <p>Progress is saved privately in this browser.</p>
+      </div>
+      <div class="profile-layout">
+        <aside class="player-card">
+          <div class="avatar" id="avatar">P</div>
+          <p class="player-label">PLAYER</p>
+          <h3 id="profileName">Player</h3>
+          <p class="level" id="levelLabel">Level 1 · Rookie</p>
+        </aside>
+        <div class="profile-details">
+          <form id="profileForm">
+            <label for="playerName">Display name</label>
+            <div class="name-field">
+              <input id="playerName" maxlength="24" autocomplete="nickname" placeholder="Enter a display name">
+              <button class="button primary" type="submit">Save</button>
+            </div>
+          </form>
+          <div class="profile-stats">
+            <div><strong id="points">0</strong><span>Demo points</span></div>
+            <div><strong id="gamesPlayed">0</strong><span>Games played</span></div>
+            <div><strong id="gamesTried">0/7</strong><span>Games tried</span></div>
+          </div>
+          <div class="profile-actions">
+            <button class="button ghost" id="resetProgress" type="button">Reset local progress</button>
+          </div>
+          <p class="fine">Demo points and achievements have no cash value and cannot be exchanged or withdrawn.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">K</span><span class="brand-copy">KME <strong>GAME WORLD</strong></span></a>
+    <p>Part of the KME Digital Ecosystem</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
